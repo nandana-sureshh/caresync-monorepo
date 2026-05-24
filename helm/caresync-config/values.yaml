@@ -1,0 +1,18 @@
+﻿namespace: caresync
+
+config:
+  nodeEnv: production
+  jwtExpiresIn: "7d"
+  authServiceUrl: "http://caresync-auth-service.caresync.svc.cluster.local:4001"
+  patientServiceUrl: "http://caresync-patient-service.caresync.svc.cluster.local:4002"
+  doctorServiceUrl: "http://caresync-doctor-service.caresync.svc.cluster.local:4003"
+  appointmentServiceUrl: "http://caresync-appointment-service.caresync.svc.cluster.local:4004"
+  # Replace <mongodb-host> with your MongoDB EC2 private IP after Terraform apply
+  authMongoUri: "mongodb://<mongodb-host>:27017/authdb"
+  patientMongoUri: "mongodb://<mongodb-host>:27017/patientdb"
+  doctorMongoUri: "mongodb://<mongodb-host>:27017/doctordb"
+  appointmentMongoUri: "mongodb://<mongodb-host>:27017/appointmentdb"
+
+secrets:
+  # Generate with: openssl rand -base64 32
+  jwtSecret: "REPLACE_WITH_STRONG_SECRET"
